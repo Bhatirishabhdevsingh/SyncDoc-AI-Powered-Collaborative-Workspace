@@ -1,0 +1,39 @@
+services:
+  - type: web
+    runtime: node
+    name: syncdoc-backend
+    plan: free
+    autoDeployTrigger: commit
+    healthCheckPath: /api/health
+    buildCommand: npm install && npm run prisma:generate --workspace backend && npm run build --workspace backend
+    preDeployCommand: npm run prisma:deploy --workspace backend
+    startCommand: npm run start --workspace backend
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: FRONTEND_URL
+        value: https://syncdocme.netlify.app
+      - key: COOKIE_SAME_SITE
+        value: none
+      - key: COOKIE_DOMAIN
+        value: ""
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: SUPABASE_URL
+        value: https://ghdrnnamjdztzcjwfcyg.supabase.co
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: syncdoc-uploads
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GOOGLE_GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
